@@ -404,8 +404,13 @@ where
     /// # Example
     ///
     /// ```no_run
+    /// # use hazard3_st7789v::{Color, St7789v};
+    /// # use embedded_hal::digital::OutputPin;
+    /// # use embedded_hal_async::spi::SpiDevice;
+    /// # async fn example<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(display: &mut St7789v<SPI, DC, RST>, temperature: i16) -> Result<(), SPI::Error> {
     /// display.draw_str(8, 20, b"TEMP: ", Color::WHITE, Color::BLACK).await?;
     /// display.draw_i16(56, 20, temperature, Color::YELLOW, Color::BLACK).await?;
+    /// # Ok(()) }
     /// ```
     pub async fn draw_str(
         &mut self,
@@ -489,8 +494,13 @@ where
     /// # Example
     ///
     /// ```no_run
+    /// # use hazard3_st7789v::{Color, St7789v};
+    /// # use embedded_hal::digital::OutputPin;
+    /// # use embedded_hal_async::spi::SpiDevice;
+    /// # async fn example<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(display: &mut St7789v<SPI, DC, RST>, idx: usize) -> Result<(), SPI::Error> {
     /// // Large title (scale 3 = 15×21 px per character)
     /// display.draw_char_scaled(10, 10, idx, Color::YELLOW, Color::BLACK, 3).await?;
+    /// # Ok(()) }
     /// ```
     pub async fn draw_char_scaled(
         &mut self,
@@ -554,11 +564,16 @@ where
     /// # Example
     ///
     /// ```no_run
+    /// # use hazard3_st7789v::{Color, St7789v};
+    /// # use embedded_hal::digital::OutputPin;
+    /// # use embedded_hal_async::spi::SpiDevice;
+    /// # async fn example<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(display: &mut St7789v<SPI, DC, RST>) -> Result<(), SPI::Error> {
     /// // Double-size title
     /// display.draw_str_scaled(8, 10, b"ERROR", Color::RED, Color::BLACK, 2).await?;
     ///
     /// // Regular-size text
     /// display.draw_str_scaled(8, 40, b"details here", Color::WHITE, Color::BLACK, 1).await?;
+    /// # Ok(()) }
     /// ```
     pub async fn draw_str_scaled(
         &mut self,
@@ -592,6 +607,10 @@ where
     /// # Example
     ///
     /// ```no_run
+    /// # use hazard3_st7789v::{Color, St7789v};
+    /// # use embedded_hal::digital::OutputPin;
+    /// # use embedded_hal_async::spi::SpiDevice;
+    /// # async fn example<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(display: &mut St7789v<SPI, DC, RST>) -> Result<(), SPI::Error> {
     /// // Draw "-3.14" in yellow
     /// display.draw_f32(8, 60, -3.14, 2, Color::YELLOW, Color::BLACK).await?;
     ///
@@ -600,6 +619,7 @@ where
     ///
     /// // Draw "100" (0 decimal places)
     /// display.draw_f32(8, 80, 100.0, 0, Color::WHITE, Color::BLACK).await?;
+    /// # Ok(()) }
     /// ```
     pub async fn draw_f32(
         &mut self,

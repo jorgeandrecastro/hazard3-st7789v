@@ -11,7 +11,7 @@
 /// # Exemples
 ///
 /// ```
-/// use embassy_st7789v::Color;
+/// use hazard3_st7789v::Color;
 ///
 /// let red     = Color::rgb(31, 0, 0);
 /// let white   = Color::rgb8(255, 255, 255);

@@ -1,8 +1,8 @@
 
 [package]
 edition = "2024"
-name = "embassy-st7789v"
-version = "0.7.0"
+name = "hazard3-st7789v"
+version = "0.8.0"
 authors = ["Jorge Andre Castro <georgeandrec@gmail.com>"]
 build = false
 autolib = false
@@ -10,26 +10,26 @@ autobins = false
 autoexamples = false
 autotests = false
 autobenches = false
-description = "Async no_std driver for the ST7789V 240x320 TFT LCD over SPI, based on Embassy, with optional framebuffer support."
-documentation = "https://docs.rs/embassy-st7789v"
+description = "Async no_std ST7789V SPI display driver for the Hazard3 ecosystem, with optional framebuffer support."
+documentation = "https://docs.rs/hazard3-st7789v"
 readme = "README.md"
-keywords = ["embassy", "st7789v", "tft", "lcd", "no-std"]
+keywords = ["hazard3", "st7789v", "tft", "lcd", "no-std"]
 categories = ["embedded", "no-std", "hardware-support"]
 license = "GPL-2.0-or-later"
-repository = "https://github.com/jorgeandrecastro/embassy-st7789v"
+repository = "https://github.com/jorgeandrecastro/hazard3-st7789v"
 
 [lib]
-name = "embassy_st7789v"
+name = "hazard3_st7789v"
 path = "src/lib.rs"
 
 [features]
-default = ["time-upstream"]
+default = ["time-hazard3"]
 
-# Official Embassy backend
+# Official Embassy backend (optional alternative)
 time-upstream = ["dep:embassy-time"]
 
-# RP2350 Hazard3 RISC-V backend
-time-riscv = ["dep:embassy-time-riscv"]
+# Hazard3 async time backend
+time-hazard3 = ["dep:time-hazard3-backend"]
 
 [dependencies]
 embedded-hal = { version = "1.0", default-features = false }
@@ -41,8 +41,9 @@ embassy-time = {
     default-features = false
 }
 
-embassy-time-riscv = {
-    version = "0.1.2",
+time-hazard3-backend = {
+    package = "hazard3-time",
+    version = "0.1.3",
     optional = true,
     default-features = false
 }

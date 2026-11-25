@@ -5,6 +5,17 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 
+## 0.8.0
+
+### Changed
+- Renamed the package and Rust library to `hazard3-st7789v` and `hazard3_st7789v`.
+- Replaced `embassy-time-riscv` with `hazard3-time` and made the
+  `time-hazard3` feature the default. The `time-upstream` alternative remains
+  available with default features disabled.
+- Restored the full README and documented migration from `embassy-st7789v`.
+
+---
+
 ## [0.6.1] — 2026-11-18
 
 ### Added

@@ -1,10 +1,12 @@
 // Copyright (C) 2026 Jorge Andre Castro
 // SPDX-License-Identifier: GPL-2.0-or-later
 
-//! # embassy-st7789v
+//! # hazard3-st7789v
 //!
 //! Asynchronous `no_std` driver for the **ST7789V** 240×320 TFT LCD over SPI,
-//! based on [Embassy](https://embassy.dev).
+//! part of the [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async)
+//! ecosystem. The default time backend is `hazard3-time`; `time-upstream` is
+//! available as an alternative when default features are disabled.
 //!
 //! ## Features
 //!
@@ -35,46 +37,43 @@
 //! ## Quick start
 //!
 //! ```no_run
-//! use embassy_st7789v::{Color, St7789v};
+//! use embedded_hal::digital::OutputPin;
+//! use embedded_hal_async::spi::SpiDevice;
+//! use hazard3_st7789v::{Color, St7789v};
 //!
-//! let mut display = St7789v::new(spi_device, dc_pin, rst_pin);
-//! display.init().await.unwrap();
-//! display.fill_screen(Color::BLACK).await.unwrap();
-//! display.draw_str(8, 10, b"HELLO WORLD", Color::WHITE, Color::BLACK).await.unwrap();
+//! async fn draw<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(
+//!     mut display: St7789v<SPI, DC, RST>,
+//! ) -> Result<(), SPI::Error> {
+//!     display.init().await?;
+//!     display.fill_screen(Color::BLACK).await?;
+//!     display.draw_str(8, 10, b"HELLO WORLD", Color::WHITE, Color::BLACK).await?;
+//!     Ok(())
+//! }
 //! ```
-
-//! // With a framebuffer (flicker-free):
-//! let mut display = St7789vBuffered::new(St7789v::new(spi, dc, rst));
-//! display.driver().init().await.unwrap();
-//! display.fill_screen_buf(Color::BLACK);
-//! display.draw_str_buf(8, 10, b"HELLO", Color::WHITE, Color::BLACK);
-//! display.flush().await.unwrap();
 
 #![no_std]
 #![forbid(unsafe_code)]
 
 // ============================================================
-// EMBASSY TIME BACKEND SELECTION
+// TIME BACKEND SELECTION
 // ============================================================
 
-// ARM / Cortex-M: official Embassy time backend
 #[cfg(feature = "time-upstream")]
 extern crate embassy_time;
 
-// RISC-V: custom Embassy time backend
-#[cfg(feature = "time-riscv")]
-extern crate embassy_time;
+#[cfg(all(feature = "time-hazard3", not(feature = "time-upstream")))]
+extern crate time_hazard3_backend as embassy_time;
 
 // Prevent selecting both backends simultaneously.
-#[cfg(all(feature = "time-upstream", feature = "time-riscv"))]
+#[cfg(all(feature = "time-upstream", feature = "time-hazard3"))]
 compile_error!(
-    "Features \"time-upstream\" and \"time-riscv\" are mutually exclusive."
+    "Features \"time-upstream\" and \"time-hazard3\" are mutually exclusive."
 );
 
 // Require exactly one backend.
-#[cfg(not(any(feature = "time-upstream", feature = "time-riscv")))]
+#[cfg(not(any(feature = "time-upstream", feature = "time-hazard3")))]
 compile_error!(
-    "Select one Embassy time backend: \"time-upstream\" or \"time-riscv\"."
+    "Select one time backend: \"time-hazard3\" or \"time-upstream\"."
 );
 
 

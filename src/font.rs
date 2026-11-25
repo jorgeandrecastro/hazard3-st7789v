@@ -21,12 +21,17 @@
 //! constants instead of raw numeric values:
 //!
 //! ```no_run
-//! use embassy_st7789v::{Color, PI, DEGREE};
+//! use hazard3_st7789v::{Color, PI, DEGREE};
+//! # use hazard3_st7789v::St7789v;
+//! # use embedded_hal::digital::OutputPin;
+//! # use embedded_hal_async::spi::SpiDevice;
+//! # async fn example<SPI: SpiDevice, DC: OutputPin, RST: OutputPin>(ecran: &mut St7789v<SPI, DC, RST>) -> Result<(), SPI::Error> {
 //!
 //! ecran.draw_str(8, 10, &[b'T', b'=', 0x32, DEGREE, b'C'], Color::WHITE, Color::BLACK).await?;
 //! // Or mix them with regular b'...' literals:
 //! let msg: [u8; 3] = [b'R', b'=', PI];
 //! ecran.draw_str(8, 20, &msg, Color::WHITE, Color::BLACK).await?;
+//! # Ok(()) }
 //! ```
 
 pub(crate) const FONT: [[u8; 5]; 73] = [
