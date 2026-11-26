@@ -2,6 +2,11 @@
 
 An asynchronous `no_std` SPI driver for the **ST7789V 240×320 TFT LCD**,
 part of the [Hazard3 Async ecosystem](https://github.com/jorgeandrecastro/hazard3-async)
+
+[![Crates.io](https://img.shields.io/crates/v/hazard3-st7789v.svg)](https://crates.io/crates/hazard3-st7789v)
+[![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
+[![docs.rs](https://docs.rs/hazard3-st7789v/badge.svg)](https://docs.rs/hazard3-st7789v)
+
 for the RP2350 Hazard3 RISC-V cores. It uses `embedded-hal` 1.0,
 `embedded-hal-async` 1.0 and, by default, `hazard3-time`.
 
@@ -42,7 +47,7 @@ After version 0.8.0 is published to crates.io, add:
 
 ```toml
 [dependencies]
-hazard3-st7789v = "0.8.0"
+hazard3-st7789v = "0.9"
 ```
 
 Once this version is pushed to the Git repository, it can also be used directly:
@@ -65,7 +70,7 @@ and enable `time-upstream`:
 
 ```toml
 [dependencies]
-hazard3-st7789v = { version = "0.8.0", default-features = false, features = ["time-upstream"] }
+hazard3-st7789v = { version = "0.9", default-features = false, features = ["time-upstream"] }
 ```
 
 Exactly one time backend must be enabled. An application using this option
@@ -79,7 +84,7 @@ normally cannot select them. Migrate by changing the package and Rust import:
 
 ```toml
 [dependencies]
-hazard3-st7789v = "0.8.0"
+hazard3-st7789v = "0.9"
 ```
 
 ```rust
@@ -185,13 +190,16 @@ your panel's offsets and coordinate mapping when changing orientation.
 | Visible incremental drawing | Compose with `St7789vBuffered` or use `blit_u16`. |
 | Time driver or linker errors | Use a matching backend and configure the application runtime. |
 
-## Documentation
+## 🛡️ License
 
-API documentation will be available on [docs.rs](https://docs.rs/hazard3-st7789v)
-after publication. Release history is in [CHANGELOG.md](CHANGELOG.md).
+Licensed under either of:
 
-## License
+    MIT license (http://opensource.org/licenses/MIT)
 
-Copyright (C) 2026 Jorge Andre Castro
+    Apache License, Version 2.0 (http://www.apache.org/licenses/LICENSE-2.0)
 
-Licensed under the [GNU General Public License v2.0 or later](LICENSE).
+at your option.
+
+## 🦅 About
+
+Developed by Jorge Andre Castro.

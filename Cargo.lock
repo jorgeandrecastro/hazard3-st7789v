@@ -81,7 +81,7 @@ checksum = "7e3450815272ef58cec6d564423f6e755e25379b217b0bc688e295ba24df6b1d"
 
 [[package]]
 name = "hazard3-st7789v"
-version = "0.8.0"
+version = "0.9.0"
 dependencies = [
  "embassy-time",
  "embedded-hal 1.0.0",
