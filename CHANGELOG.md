@@ -5,6 +5,19 @@ This format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/)
 
 ---
 
+## [0.10.0] — 2026-12-02
+
+### Changed
+- Added mutually exclusive RISC-V and ARM backend feature groups:
+  - `riscv` enables `hazard3-time`, `hazard3-time-driver`, and
+    `hazard3-sync` for Hazard3 RISC-V targets.
+  - `arm` enables `embassy-time` and `embassy-sync` for ARM targets.
+- Made `riscv` the default feature group.
+- Corrected Cargo metadata and migrated the display documentation to the
+  0.10.0 feature names.
+
+---
+
 ## 0.8.0
 
 ### Changed

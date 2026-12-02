@@ -1,5 +1,5 @@
 // Copyright (C) 2026 Jorge Andre Castro
-// SPDX-License-Identifier: GPL-2.0-or-later
+
 
 //! 5×7 bitmap font.
 //!

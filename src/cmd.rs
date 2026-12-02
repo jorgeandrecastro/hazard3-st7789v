@@ -1,5 +1,4 @@
 // Copyright (C) 2026 Jorge Andre Castro
-// SPDX-License-Identifier: GPL-2.0-or-later
 //! ST7789V command constants (internal).
     pub(crate) const SWRESET:   u8 = 0x01;
     pub(crate) const SLPOUT:    u8 = 0x11;

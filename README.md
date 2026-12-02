@@ -7,8 +7,9 @@ part of the [Hazard3 Async ecosystem](https://github.com/jorgeandrecastro/hazard
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/License-MIT%20or%20Apache--2.0-blue.svg)](https://opensource.org/licenses/MIT)
 [![docs.rs](https://docs.rs/hazard3-st7789v/badge.svg)](https://docs.rs/hazard3-st7789v)
 
-for the RP2350 Hazard3 RISC-V cores. It uses `embedded-hal` 1.0,
-`embedded-hal-async` 1.0 and, by default, `hazard3-time`.
+It supports RP2350 Hazard3 RISC-V cores through `hazard3-time` and ARM
+targets through Embassy. It uses `embedded-hal` 1.0 and
+`embedded-hal-async` 1.0.
 
 The driver allocates no heap memory and forbids unsafe code. It supports both
 direct drawing and an optional full-screen framebuffer.
@@ -19,7 +20,8 @@ direct drawing and an optional full-screen framebuffer.
 - Built-in 5×7 bitmap font, scaled text, integers, floats and 1-bit bitmaps.
 - Hardware or software reset, display orientation and color inversion.
 - `St7789vBuffered` for composing a frame in RAM before sending it over SPI.
-- Optional upstream Embassy time backend for applications outside Hazard3.
+- RISC-V `riscv` backend using Hazard3 time and sync crates.
+- ARM `arm` backend using Embassy time and sync crates.
 
 ## Hardware and wiring
 
@@ -43,11 +45,10 @@ If RESET is held high externally, use `St7789v::new_no_rst`.
 ## Installation
 
 The package is named `hazard3-st7789v`; its Rust import is `hazard3_st7789v`.
-After version 0.8.0 is published to crates.io, add:
 
 ```toml
 [dependencies]
-hazard3-st7789v = "0.9"
+hazard3-st7789v = "0.10"
 ```
 
 Once this version is pushed to the Git repository, it can also be used directly:
@@ -57,24 +58,28 @@ Once this version is pushed to the Git repository, it can also be used directly:
 hazard3-st7789v = { git = "https://github.com/jorgeandrecastro/hazard3-st7789v" }
 ```
 
-The default `time-hazard3` feature selects `hazard3-time`. Your application
-must also configure a compatible Hazard3 time driver, executor, HAL, and
-linker. See the [ecosystem quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start)
-for the RP2350 target and configuration. Use compatible `hazard3-*` runtime
-crates together rather than mixing their time drivers with upstream Embassy.
+The default `riscv` feature enables `time-riscv` and `sync-riscv`, which select
+`hazard3-time`, `hazard3-time-driver`, and `hazard3-sync`. Configure a
+compatible Hazard3 executor, HAL, and linker for the RP2350 target. See the
+[ecosystem quick start](https://github.com/jorgeandrecastro/hazard3-async#quick-start).
 
-### Alternative: upstream Embassy time
+The individual RISC-V features are also available:
 
-To use the official Embassy time backend instead, disable the default feature
-and enable `time-upstream`:
+```toml
+hazard3-st7789v = { version = "0.10", default-features = false, features = ["time-riscv", "sync-riscv"] }
+```
+
+### ARM: Embassy backend
+
+To use the Embassy backend, disable the default features and enable `arm`:
 
 ```toml
 [dependencies]
-hazard3-st7789v = { version = "0.9", default-features = false, features = ["time-upstream"] }
+hazard3-st7789v = { version = "0.10", default-features = false, features = ["arm"] }
 ```
 
-Exactly one time backend must be enabled. An application using this option
-must provide an upstream Embassy time driver and runtime configuration.
+The `arm` feature enables `embassy-time` and `embassy-sync` through
+`time-arm` and `sync-arm`. Do not enable `riscv` and `arm` together.
 
 ## Migration from `embassy-st7789v`
 
@@ -84,16 +89,16 @@ normally cannot select them. Migrate by changing the package and Rust import:
 
 ```toml
 [dependencies]
-hazard3-st7789v = "0.9"
+hazard3-st7789v = "0.10"
 ```
 
 ```rust
 use hazard3_st7789v::{Color, St7789v, St7789vBuffered};
 ```
 
-Remove `time-riscv` and `embassy-time-riscv`: the default `time-hazard3`
-feature now uses `hazard3-time`. Existing `time-upstream` users must disable
-default features as shown above. The display API remains the same.
+For the RISC-V backend, replace old time feature selections with `riscv`
+(or with `time-riscv` and `sync-riscv` when you select features individually).
+For the ARM backend, use `arm`. The display API remains the same.
 For other renamed crates, including the SSD1306 display stack, see the
 [Hazard3 Async hub and migration table](https://github.com/jorgeandrecastro/hazard3-async).
 Yanking is a crates.io release operation; updating this repository does not

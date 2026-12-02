@@ -1,8 +1,25 @@
 // Copyright (C) 2026 Jorge Andre Castro
-// SPDX-License-Identifier: GPL-2.0-or-later
+
 
 //! Asynchronous ST7789V driver (without a framebuffer).
 
+// ============================================================
+// BACKEND SELECTION
+// ============================================================
+
+#[cfg(all(
+    any(feature = "time-riscv", feature = "sync-riscv"),
+    any(feature = "time-arm", feature = "sync-arm")
+))]
+compile_error!("Hazard3 RISC-V and Embassy ARM features are mutually exclusive; disable default features when selecting ARM.");
+
+#[cfg(not(any(feature = "time-riscv", feature = "time-arm")))]
+compile_error!("Select a time backend: enable \"riscv\" or \"arm\" (or the corresponding \"time-*\" feature).");
+
+#[cfg(feature = "time-riscv")]
+use hazard3_time::Timer;
+
+#[cfg(feature = "time-arm")]
 use embassy_time::Timer;
 use embedded_hal_async::spi::SpiDevice;
 use embedded_hal::digital::OutputPin;

@@ -1,12 +1,12 @@
 // Copyright (C) 2026 Jorge Andre Castro
-// SPDX-License-Identifier: GPL-2.0-or-later
+
 
 //! # hazard3-st7789v
 //!
 //! Asynchronous `no_std` driver for the **ST7789V** 240×320 TFT LCD over SPI,
 //! part of the [Hazard3 Async](https://github.com/jorgeandrecastro/hazard3-async)
-//! ecosystem. The default time backend is `hazard3-time`; `time-upstream` is
-//! available as an alternative when default features are disabled.
+//! ecosystem. The default `riscv` backend uses `hazard3-time` and
+//! `hazard3-sync`; the `arm` backend uses the Embassy time and sync crates.
 //!
 //! ## Features
 //!
@@ -55,26 +55,17 @@
 #![forbid(unsafe_code)]
 
 // ============================================================
-// TIME BACKEND SELECTION
+// BACKEND SELECTION
 // ============================================================
 
-#[cfg(feature = "time-upstream")]
-extern crate embassy_time;
+#[cfg(all(
+    any(feature = "time-riscv", feature = "sync-riscv"),
+    any(feature = "time-arm", feature = "sync-arm")
+))]
+compile_error!("Hazard3 RISC-V and Embassy ARM features are mutually exclusive; disable default features when selecting ARM.");
 
-#[cfg(all(feature = "time-hazard3", not(feature = "time-upstream")))]
-extern crate time_hazard3_backend as embassy_time;
-
-// Prevent selecting both backends simultaneously.
-#[cfg(all(feature = "time-upstream", feature = "time-hazard3"))]
-compile_error!(
-    "Features \"time-upstream\" and \"time-hazard3\" are mutually exclusive."
-);
-
-// Require exactly one backend.
-#[cfg(not(any(feature = "time-upstream", feature = "time-hazard3")))]
-compile_error!(
-    "Select one time backend: \"time-hazard3\" or \"time-upstream\"."
-);
+#[cfg(not(any(feature = "time-riscv", feature = "time-arm")))]
+compile_error!("Select a time backend: enable \"riscv\" or \"arm\" (or the corresponding \"time-*\" feature).");
 
 
 mod cmd;
